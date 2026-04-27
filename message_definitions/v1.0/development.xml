@@ -237,14 +237,14 @@
       </entry>
       <entry value="32" name="MAV_BATTERY_STATUS_FLAGS_REQUIRES_SERVICE">
         <description>
-          Battery requires service (not safe to fly). 
+          Battery requires service (not safe to fly).
           This is set at vendor discretion.
           It is likely to be set for most faults, and may also be set according to a maintenance schedule (such as age, or number of recharge cycles, etc.).
         </description>
       </entry>
       <entry value="64" name="MAV_BATTERY_STATUS_FLAGS_BAD_BATTERY">
         <description>
-          Battery is faulty and cannot be repaired (not safe to fly). 
+          Battery is faulty and cannot be repaired (not safe to fly).
           This is set at vendor discretion.
           The battery should be disposed of safely.
         </description>
@@ -539,6 +539,22 @@
       <field type="float[4]" name="q_target">Quaternion of the target's orientation from the target's frame to the TARGET_OBS_FRAME (w, x, y, z order, zero-rotation is 1, 0, 0, 0)</field>
       <field type="float[4]" name="q_sensor">Quaternion of the sensor's orientation from TARGET_OBS_FRAME to vehicle-carried NED. (Ignored if set to (0,0,0,0)) (w, x, y, z order, zero-rotation is 1, 0, 0, 0)</field>
       <field type="uint8_t" name="type" enum="LANDING_TARGET_TYPE">Type of target</field>
+    </message>
+    <message id="512" name="SYSTEM_IDENTIFICATION">
+      <description>System identification information. </description>
+      <field type="uint64_t" name="time_usec" units="us">Timestamp (UNIX epoch time)</field>
+      <field type="float" name="activation_flag">System activation flag</field>
+      <field type="float" name="mode_selector">Mode selector</field>
+      <field type="float" name="aileron" units="deg">Commanded aileron deflection</field>
+      <field type="float" name="elevator" units="deg">Commanded elevator deflection</field>
+      <field type="float" name="rudder" units="deg">Commanded rudder deflection</field>
+      <field type="float" name="throttle" units="%">Commanded throttle</field>
+      <field type="float" name="roll_rate" units="deg/s">Measured roll rate</field>
+      <field type="float" name="pitch_rate" units="deg/s">Measured pitch rate</field>
+      <field type="float" name="yaw_rate" units="deg/s">Measured yaw rate</field>
+      <field type="float" name="roll_angle" units="deg">Measured roll angle</field>
+      <field type="float" name="pitch_angle" units="deg">Measured pitch angle</field>
+      <field type="float" name="airspeed" units="m/s">Measured airspeed</field>
     </message>
   </messages>
 </mavlink>
